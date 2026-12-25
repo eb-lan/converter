@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Converter — конвертер конфигураций Xray</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="assets/inter.css">
+  <link rel="stylesheet" href="assets/jetbrains-mono.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="converter.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><img src="favicon.svg" width="40" height="40" alt="">Converter</h1>
+      <p>Конвертер конфигураций Xray</p>
+    </header>
+    <div class="panel">
+      <div class="bar">
+        <label for="input">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H7q-2 0-2 3v3q0 3-3 3 3 0 3 3v3q0 3 2 3h2M15 3h2q2 0 2 3v3q0 3 3 3-3 0-3 3v3q0 3-2 3h-2"/></svg>
+          JSON-конфигурация
+        </label>
+        <button id="action">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 5H6q-2 0-2 2v13q0 2 2 2h12q2 0 2-2V7q0-2-2-2h-2"/></svg>
+          <span>Вставить</span>
+        </button>
+      </div>
+      <textarea id="input" aria-describedby="message" placeholder="Вставьте JSON-конфигурацию Xray…" spellcheck="false" autocapitalize="off" autocomplete="off" translate="no"></textarea>
+    </div>
+    <p id="message" role="status"></p>
+    <div class="flow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></div>
+    <div id="results"></div>
+    <template id="result">
+      <section class="panel">
+        <div class="bar">
+          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="8" r="6"/><path d="m11 11-9 9v2h5v-3h3v-3l3-3M17 7h.1"/></svg>Ключ подключения</h2>
+          <span class="badge" hidden></span>
+        </div>
+        <button class="key" disabled>
+          <span>Здесь появится готовый ключ</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-3-3-3H5Q2 2 2 5v7q0 3 3 3"/></svg>
+        </button>
+        <p class="hint" role="status"></p>
+      </section>
+    </template>
+    <footer>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+      Все данные обрабатываются локально
+    </footer>
+  </main>
+</body>
+</html>
