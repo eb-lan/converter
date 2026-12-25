@@ -108,14 +108,26 @@ function convert(text) {
   } catch {
     return { links, message: "Ошибка JSON. Проверьте кавычки, запятые и скобки." };
   }
-  for (const config of Array.isArray(data) ? data : [data]) {
+  for (const item of Array.isArray(data) ? data : [data]) {
+    let config = item;
+    let profileName;
+    // Throne stores a full Xray configuration as JSON inside a custom profile.
+    if (item?.subtype === "xrayfullconfig" && item.config != null) {
+      profileName = item.name;
+      try {
+        config = typeof item.config === "string" ? JSON.parse(item.config.trim()) : item.config;
+      } catch {
+        errors.add("Ошибка JSON в поле config профиля Throne.");
+        continue;
+      }
+    }
     const entries = config?.outbounds ?? [config];
     if (!Array.isArray(entries)) {
       errors.add("Поле outbounds должно быть массивом.");
       continue;
     }
     for (const out of entries) {
-      const protocol = out?.protocol?.toLowerCase?.();
+      const protocol = typeof out?.protocol === "string" ? out.protocol.toLowerCase() : "";
       if (!protocol || ["freedom", "blackhole", "dns", "loopback"].includes(protocol)) continue;
       if (!["vless", "trojan", "vmess", "shadowsocks"].includes(protocol)) {
         errors.add("Пропущен неподдерживаемый протокол.");
@@ -134,7 +146,7 @@ function convert(text) {
           continue;
         }
         for (const user of users) {
-          const name = out.remarks || config.remarks || out.tag || server?.address || protocol;
+          const name = out.remarks || config.remarks || profileName || out.tag || server?.address || protocol;
           try {
             const url = makeLink(protocol, { ...server, ...user }, out.streamSettings || {}, name, warnings);
             links.push({ protocol, url });
